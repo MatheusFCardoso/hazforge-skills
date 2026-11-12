@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java API Logging Standards"
+  short_description: "Standardize structured logging in Java APIs"
+  default_prompt: "Use $java-api-logging-standards to audit and standardize structured logging in this Java API."
