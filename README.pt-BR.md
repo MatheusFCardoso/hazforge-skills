@@ -160,3 +160,31 @@ Não existe arquivo `LICENSE` nem decisão explícita de licenciamento neste che
 ## Manutenção
 
 Mantido sob a marca **HazForge**. Uma URL pública canônica do repositório e um contato privado da manutenção não estão configurados neste checkout; ambos continuam sendo pré-requisitos para publicação.
+
+## Catálogo e versões das skills
+
+O [`registry.json`](registry.json) é o contrato da futura Hazforge CLI. A
+`schemaVersion` é a versão do formato, não a versão da CLI nem das skills.
+Cada skill tem um ID estável, um caminho na raiz, uma versão `latest` e um
+histórico. Por exemplo, `java-api-logging-standards@0.1.0` aponta para um
+commit completo e para o caminho da skill naquele commit, nunca para `main`.
+A versão inicial é um snapshot do conteúdo já existente no Git.
+
+Para registrar uma nova versão de uma skill:
+
+1. Faça merge da alteração de conteúdo e anote o SHA completo do commit na main.
+2. Em outro PR, adicione uma entrada em `versions`, com o SHA e o caminho
+   dentro desse commit. Atualize `latest` para a maior versão estável.
+3. Rode `python3 scripts/validate_registry.py` e
+   `python3 -m unittest discover -s tests`. O CI também compara o histórico
+   anterior e rejeita alterações ou remoções de versões já registradas.
+
+Use [SemVer](https://semver.org/lang/pt-BR/) estável (`X.Y.Z`):
+patch para correções compatíveis, minor para capacidades compatíveis e major
+para mudanças incompatíveis após a versão 1.0. Em `0.x`, registre as mudanças
+incompatíveis em uma nova versão minor e destaque-as no PR. O catálogo v1
+não registra pré-releases. Nunca reutilize um número já registrado.
+
+Mantenha as pastas das skills na raiz. O `install.py` continua listando e
+instalando o conteúdo do checkout, sem usar o catálogo; a instalação
+por versão fica para a futura CLI. Não é necessário publicar no npm.
