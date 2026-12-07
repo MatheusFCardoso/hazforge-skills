@@ -160,3 +160,30 @@ No `LICENSE` file or explicit licensing decision exists in this checkout. Source
 ## Maintainers
 
 Maintained under the **HazForge** brand. A canonical public repository URL and private maintainer contact are not configured in this checkout; both remain publishing prerequisites.
+
+## Skill registry and versions
+
+[`registry.json`](registry.json) is the contract for the future Hazforge CLI.
+`schemaVersion` versions the format independently of the CLI and the skills.
+Each skill has a stable ID, a root-level path, a `latest` version, and a
+history. For example, `java-api-logging-standards@0.1.0` points to a full
+Git commit and its path in that commit, not to `main`. The initial entry is a
+snapshot of content already in Git.
+
+To register a new skill version:
+
+1. Merge the content change and record the full commit SHA on main.
+2. In a separate PR, add a `versions` entry with that SHA and the skill path
+   at that commit. Set `latest` to the highest stable version.
+3. Run `python3 scripts/validate_registry.py` and
+   `python3 -m unittest discover -s tests`. CI also checks the prior catalog
+   and rejects changes to or removal of registered versions.
+
+Use stable [SemVer](https://semver.org/) (`X.Y.Z`): patch for compatible fixes,
+minor for compatible capabilities, and major for breaking changes after 1.0.
+During `0.x`, use a new minor version for breaking changes and call them out
+in the PR. Registry v1 does not accept prereleases. Never reuse a version.
+
+Leave skill folders at the repository root. The existing `install.py`
+continues to install from the checkout without reading the registry.
+Installing by version is for the future CLI; no npm publication is needed.
