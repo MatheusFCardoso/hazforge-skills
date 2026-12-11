@@ -214,7 +214,7 @@ history. For example, `java-api-logging-standards@0.1.0` points to a full
 Git commit and its path in that commit, not to `main`. The initial entry is a
 snapshot of content already in Git.
 
-Skills in the checkout may not yet have a catalog release. The installer discovers these folders normally; validation requires every registered skill to exist but permits unpublished content. `docker-best-practices` ships without a registered version. Register its release separately using the full content commit SHA after merging into `main`.
+Skills in the checkout may not yet have a catalog release. The installer discovers these folders normally; validation requires every registered skill to exist but permits unpublished content. Register releases separately using the full content commit SHA after merging into `main`.
 
 To register a new skill version:
 

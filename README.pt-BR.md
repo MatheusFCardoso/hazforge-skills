@@ -214,7 +214,7 @@ histórico. Por exemplo, `java-api-logging-standards@0.1.0` aponta para um
 commit completo e para o caminho da skill naquele commit, nunca para `main`.
 A versão inicial é um snapshot do conteúdo já existente no Git.
 
-Skills presentes no checkout podem ainda não ter release no catálogo. O instalador descobre essas pastas normalmente; o validador exige que toda skill registrada exista, mas permite conteúdo ainda não publicado. `docker-best-practices` é entregue sem versão registrada. Seu release deve ser registrado separadamente, usando o SHA completo do conteúdo após o merge na `main`.
+Skills presentes no checkout podem ainda não ter release no catálogo. O instalador descobre essas pastas normalmente; o validador exige que toda skill registrada exista, mas permite conteúdo ainda não publicado. Registre os releases separadamente, usando o SHA completo do conteúdo após o merge na `main`.
 
 Para registrar uma nova versão de uma skill:
 
