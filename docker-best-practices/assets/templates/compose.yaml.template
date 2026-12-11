@@ -1,0 +1,14 @@
+# Adaptation template: replace __PLACEHOLDERS__ before validation/deployment.
+# Choose a verified image OR add the project's actual build context/target.
+services:
+  application:
+    image: __VERIFIED_APPLICATION_IMAGE__
+    # Apply these controls only after testing application compatibility.
+    user: "__RUNTIME_UID__:__RUNTIME_GID__"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    # Add only verified ports, health checks, writable paths, secrets,
+    # persistent volumes, restart policy, logging and measured resource limits.
+    # Do not copy development bind mounts into production by default.

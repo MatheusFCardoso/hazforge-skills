@@ -1,0 +1,20 @@
+# syntax=docker/dockerfile:1
+# Adaptation template, not a runnable application Dockerfile.
+# Replace every __PLACEHOLDER__ using repository evidence before building.
+# Verify exact image tags/digests, platform, libc, and runtime dependencies.
+ARG BUILD_IMAGE=__VERIFIED_BUILD_IMAGE__
+ARG RUNTIME_IMAGE=__VERIFIED_RUNTIME_IMAGE__
+FROM ${BUILD_IMAGE} AS build
+WORKDIR /src
+# Adapt dependency/cache steps to the project's actual package manager/lockfiles.
+COPY . .
+RUN __VERIFIED_BUILD_COMMAND__
+
+FROM ${RUNTIME_IMAGE} AS runtime
+WORKDIR /app
+# Confirm this UID/GID and output path meet the project's runtime contract.
+COPY --from=build --chown=__RUNTIME_UID__:__RUNTIME_GID__ /src/__BUILD_OUTPUT__/ /app/
+USER __RUNTIME_UID__:__RUNTIME_GID__
+ENTRYPOINT ["__VERIFIED_EXECUTABLE__"]
+# Add verified exec-form arguments, OCI metadata, writable paths, ports, and
+# meaningful health checks only when the application actually requires them.

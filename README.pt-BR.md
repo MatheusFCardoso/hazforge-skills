@@ -10,7 +10,7 @@ Agent Skills reutilizáveis mantidas sob a marca HazForge.
 
 `hazforge-skills` é uma coleção de instruções, referências, recursos e ferramentas locais focadas em ajudar agentes de IA a executar tarefas de engenharia com consistência. Cada skill fica em seu próprio diretório e segue a [especificação Agent Skills](https://agentskills.io/specification).
 
-O repositório contém atualmente uma skill para logging estruturado em APIs Java. Ela oferece auditoria, planejamento, implementação, migração, explicação e validação baseadas em evidências, preservando versões, bibliotecas, convenções de ingestão e contratos públicos do projeto analisado.
+O repositório contém skills para logging estruturado em APIs Java e boas práticas de Docker em diferentes stacks. Elas oferecem orientação baseada em evidências, preservando os contratos da aplicação e do ambiente de implantação.
 
 ## Recursos
 
@@ -22,6 +22,10 @@ O repositório contém atualmente uma skill para logging estruturado em APIs Jav
 - Validação em Python sem dependências, com fixtures válidas e inválidas.
 - Divulgação progressiva por meio de referências focadas e exemplos reutilizáveis de configuração.
 
+- Criação, otimização, auditoria e refatoração de Dockerfiles e Docker Compose.
+- Seleção de imagens considerando tamanho, segurança, manutenção e compatibilidade.
+- Referências para Java, Node.js, Python, Go, Rust e frontend, com templates e validação local por padrão.
+
 ## Skills disponíveis
 
 ### Observabilidade
@@ -31,6 +35,39 @@ O repositório contém atualmente uma skill para logging estruturado em APIs Jav
 | [`java-api-logging-standards`](java-api-logging-standards/SKILL.md) | Audita, planeja, aplica, migra, valida e explica logging JSON estruturado para APIs Java. | Spring Boot, Quarkus, JSON Lines, OpenTelemetry, limites de integração com Splunk, validador Python |
 
 A skill oferece seis modos: `audit` (padrão), `plan`, `apply`, `validate`, `migrate` e `explain`. Alterações só são autorizadas nos modos `apply` ou `migrate` quando a solicitação do usuário permitir.
+
+### Containers
+
+| Skill | Finalidade | Stack e recursos |
+| --- | --- | --- |
+| [`docker-best-practices`](docker-best-practices/SKILL.md) | Cria, otimiza, audita e refatora Dockerfiles, Docker Compose e dockerignore. | Orientação geral agnóstica de linguagem; Java, Node.js, Python, Go, Rust e frontend; templates, checklist de produção e validador Bash |
+
+A intenção seleciona `CREATE`, `OPTIMIZE`, `AUDIT` ou `REFACTOR`; solicitações ambíguas usam `AUDIT`, sem editar arquivos. Melhorias preservam o comportamento e a implantação existentes. A escolha de imagens considera ABI, arquitetura, manutenção, segurança e tamanho; resultados de otimização só são apresentados como medidos quando há evidências.
+
+Instale apenas esta skill pelo instalador existente:
+
+```bash
+python3 "/path/to/hazforge-skills/install.py" --skill docker-best-practices
+```
+
+Exemplos de uso:
+
+```text
+Use docker-best-practices in CREATE mode to containerize this project using its actual build and runtime requirements.
+Use docker-best-practices in OPTIMIZE mode to improve image size and build caching. Report measured comparisons when available.
+Use docker-best-practices in AUDIT mode to review Dockerfile and Compose security and production readiness without changing files.
+Use docker-best-practices in REFACTOR mode to modernize these Docker files while preserving deployment behavior.
+```
+
+Valide o projeto a partir da raiz deste checkout:
+
+```bash
+bash docker-best-practices/scripts/validate.sh --project-dir /path/to/project
+```
+
+O auxiliar usa Bash 3.2+ e utilitários comuns de macOS/Linux. Detecta Hadolint, Trivy, Docker Scout, Buildx, Compose, Dive e Syft; automatiza lint com Hadolint, validação estrutural do Compose e análise de configuração de Dockerfiles com Trivy quando disponíveis e compatíveis. Scout, Dive e Syft são ferramentas complementares documentadas. Nenhuma ferramenta é instalada automaticamente.
+
+O padrão é local: não interpola variáveis, não resolve arquivos de ambiente e não aciona BuildKit. Casos Compose com `include`, `extends` ou YAML fora do subconjunto seguro são informados como não verificados. `--allow-network` permite resolução e atualização de checks; Buildx exige também `--build-check` e um builder local existente em execução. O script nunca inicia aplicações, publica imagens ou remove recursos. O retorno `0` pode indicar cobertura parcial; `1` indica falha, `2` entrada inválida e `3` nenhuma checagem executada. Consulte [segurança e validação](docker-best-practices/references/security-standards.md) para detalhes, limitações de secrets, códigos de saída e permissões.
 
 ## Compatibilidade
 
@@ -105,17 +142,24 @@ hazforge-skills/
 ├── SECURITY.pt-BR.md
 ├── CODE_OF_CONDUCT.md
 ├── CODE_OF_CONDUCT.pt-BR.md
-└── java-api-logging-standards/
+├── java-api-logging-standards/
+│   ├── SKILL.md
+│   ├── agents/
+│   │   └── openai.yaml
+│   ├── assets/
+│   │   ├── examples/
+│   │   ├── quarkus/
+│   │   └── spring/
+│   ├── references/
+│   └── scripts/
+│       └── validate_logging.py
+└── docker-best-practices/
     ├── SKILL.md
     ├── agents/
-    │   └── openai.yaml
-    ├── assets/
-    │   ├── examples/
-    │   ├── quarkus/
-    │   └── spring/
+    ├── assets/templates/
     ├── references/
-    └── scripts/
-        └── validate_logging.py
+    │   └── stacks/
+    └── scripts/validate.sh
 ```
 
 As skills são armazenadas atualmente na raiz do repositório. Contribuidores devem preservar essa convenção, salvo se uma migração analisada separadamente atualizar a instalação e os links com segurança.
@@ -151,7 +195,7 @@ Todas as pessoas contribuidoras devem seguir o [Código de Conduta](CODE_OF_COND
 
 ## Segurança
 
-Trate toda skill de terceiros e todo script executável como código: revise antes da instalação, entenda seus efeitos externos e conceda o menor acesso necessário. O validador incluído é local e não possui dependências, mas não pode comprovar conformidade legal, de privacidade ou de ingestão. Consulte [SECURITY.pt-BR.md](SECURITY.pt-BR.md) para procedimentos de relato e orientações operacionais.
+Trate toda skill de terceiros e todo script executável como código: revise antes da instalação, entenda seus efeitos externos e conceda o menor acesso necessário. O validador de logging é local e usa apenas a biblioteca padrão do Python. O auxiliar Docker usa ferramentas opcionais existentes e permanece local por padrão; opções explícitas permitem os efeitos de rede documentados. Validadores não comprovam segurança completa nem conformidade legal, de privacidade ou de ingestão. Consulte [SECURITY.pt-BR.md](SECURITY.pt-BR.md) para procedimentos de relato e orientações operacionais.
 
 ## Licença
 
@@ -169,6 +213,8 @@ Cada skill tem um ID estável, um caminho na raiz, uma versão `latest` e um
 histórico. Por exemplo, `java-api-logging-standards@0.1.0` aponta para um
 commit completo e para o caminho da skill naquele commit, nunca para `main`.
 A versão inicial é um snapshot do conteúdo já existente no Git.
+
+Skills presentes no checkout podem ainda não ter release no catálogo. O instalador descobre essas pastas normalmente; o validador exige que toda skill registrada exista, mas permite conteúdo ainda não publicado. `docker-best-practices` é entregue sem versão registrada. Seu release deve ser registrado separadamente, usando o SHA completo do conteúdo após o merge na `main`.
 
 Para registrar uma nova versão de uma skill:
 

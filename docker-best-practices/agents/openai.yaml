@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docker Best Practices"
+  short_description: "Create, audit, and optimize Docker configurations"
+  default_prompt: "Use $docker-best-practices to audit this project's Docker configuration and report compatible improvements."
