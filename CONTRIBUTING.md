@@ -60,6 +60,18 @@ Before submitting a change:
 5. Confirm that English and Portuguese documentation have equivalent sections and commands.
 6. Review the diff for secrets, generated caches, unrelated edits, and unsupported claims.
 
+## Docker skill validation
+
+For `docker-best-practices`, run the helper against a target project with known Docker inputs and inspect both results and coverage:
+
+```bash
+bash -n docker-best-practices/scripts/validate.sh
+bash docker-best-practices/scripts/validate.sh --project-dir /path/to/project
+python3 -m unittest discover -s tests
+```
+
+Tests use temporary synthetic fixtures and simulated tools; they need no Docker daemon or optional packages. Run ShellCheck when available. Missing optional tools are reported, never installed automatically. Check that the default performs no network checks or BuildKit invocation and that error output does not expose secrets. Validate templates only after replacing their documented application-specific placeholders. Keep content changes separate from catalog releases; an unpublished skill may be installed from the checkout before its release is registered.
+
 ## Change review
 
 A contribution should describe:

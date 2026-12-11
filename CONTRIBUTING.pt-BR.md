@@ -60,6 +60,18 @@ Antes de enviar uma alteração:
 5. Confirme que as documentações em inglês e português possuem seções e comandos equivalentes.
 6. Revise o diff em busca de segredos, caches gerados, alterações não relacionadas e alegações sem suporte.
 
+## Validação da skill Docker
+
+Para `docker-best-practices`, execute o auxiliar em um projeto com entradas Docker conhecidas e confira tanto os resultados quanto a cobertura:
+
+```bash
+bash -n docker-best-practices/scripts/validate.sh
+bash docker-best-practices/scripts/validate.sh --project-dir /path/to/project
+python3 -m unittest discover -s tests
+```
+
+Os testes usam fixtures sintéticas temporárias e ferramentas simuladas; não precisam de daemon Docker nem de pacotes opcionais. Execute ShellCheck quando disponível. Ferramentas opcionais ausentes são informadas, nunca instaladas automaticamente. Confira que o padrão não faz verificações pela rede nem aciona BuildKit e que os erros não expõem segredos. Valide os templates somente após substituir os placeholders documentados com dados da aplicação. Separe mudanças de conteúdo dos releases no catálogo; uma skill ainda não publicada pode ser instalada pelo checkout antes do registro de seu release.
+
 ## Revisão de alterações
 
 Uma contribuição deve descrever:

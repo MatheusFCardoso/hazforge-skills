@@ -63,6 +63,12 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "installer differ"):
             self.validate()
 
+    def test_unreleased_content_can_land_before_its_catalog_entry(self):
+        folder = self.root / "unreleased-skill"
+        folder.mkdir()
+        (folder / "SKILL.md").write_text("# Unreleased content\n")
+        self.assertEqual(self.validate(), {("example-skill", "0.1.0"): self.entry})
+
     def test_duplicate_json_key_fails(self):
         with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
             load('{"versions": {}, "versions": {}}')

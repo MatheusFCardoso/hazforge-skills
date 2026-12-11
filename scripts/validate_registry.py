@@ -92,10 +92,11 @@ def validate(registry, root, check_sources=True):
         path.name for path in root.iterdir()
         if path.is_dir() and (path / "SKILL.md").is_file()
     }
-    if current != discovered:
+    # Content lands before its immutable release is registered in a later PR.
+    if current - discovered:
         raise ValueError(
-            f"catalog and installer differ: missing={sorted(discovered-current)}, "
-            f"extra={sorted(current-discovered)}"
+            f"catalog and installer differ: registered skills absent from checkout="
+            f"{sorted(current-discovered)}"
         )
     return released
 
