@@ -10,7 +10,7 @@ Agent Skills reutilizáveis mantidas sob a marca HazForge.
 
 `hazforge-skills` é uma coleção de instruções, referências, recursos e ferramentas locais focadas em ajudar agentes de IA a executar tarefas de engenharia com consistência. Cada skill fica em seu próprio diretório e segue a [especificação Agent Skills](https://agentskills.io/specification).
 
-O repositório contém skills para logging estruturado em APIs Java e boas práticas de Docker em diferentes stacks. Elas oferecem orientação baseada em evidências, preservando os contratos da aplicação e do ambiente de implantação.
+O repositório contém skills para logging estruturado em APIs Java, Docker em diferentes stacks e desenvolvimento em Python. Elas oferecem orientação baseada em evidências, preservando os contratos da aplicação e do ambiente de implantação.
 
 ## Recursos
 
@@ -68,6 +68,10 @@ bash docker-best-practices/scripts/validate.sh --project-dir /path/to/project
 O auxiliar usa Bash 3.2+ e utilitários comuns de macOS/Linux. Detecta Hadolint, Trivy, Docker Scout, Buildx, Compose, Dive e Syft; automatiza lint com Hadolint, validação estrutural do Compose e análise de configuração de Dockerfiles com Trivy quando disponíveis e compatíveis. Scout, Dive e Syft são ferramentas complementares documentadas. Nenhuma ferramenta é instalada automaticamente.
 
 O padrão é local: não interpola variáveis, não resolve arquivos de ambiente e não aciona BuildKit. Casos Compose com `include`, `extends` ou YAML fora do subconjunto seguro são informados como não verificados. `--allow-network` permite resolução e atualização de checks; Buildx exige também `--build-check` e um builder local existente em execução. O script nunca inicia aplicações, publica imagens ou remove recursos. O retorno `0` pode indicar cobertura parcial; `1` indica falha, `2` entrada inválida e `3` nenhuma checagem executada. Consulte [segurança e validação](docker-best-practices/references/security-standards.md) para detalhes, limitações de secrets, códigos de saída e permissões.
+
+### Python
+
+[Python Best Practices](python-best-practices/SKILL.md) orienta a criação, manutenção, revisão e refatoração de projetos Python nas versões do interpretador que eles suportam. Consulte as referências relevantes para a tarefa. O instalador já reconhece a skill neste checkout. O registro da versão `0.1.0` no catálogo aguarda a integração do conteúdo na `main` e um PR separado que fixe o SHA desse commit.
 
 ## Compatibilidade
 
@@ -153,6 +157,10 @@ hazforge-skills/
 │   ├── references/
 │   └── scripts/
 │       └── validate_logging.py
+├── python-best-practices/
+│   ├── SKILL.md
+│   ├── agents/
+│   └── references/
 └── docker-best-practices/
     ├── SKILL.md
     ├── agents/

@@ -10,7 +10,7 @@ Reusable Agent Skills maintained under the HazForge brand.
 
 `hazforge-skills` is a collection of focused instructions, references, assets, and local tools that help AI agents perform engineering tasks consistently. Each skill is stored in its own directory and follows the [Agent Skills specification](https://agentskills.io/specification).
 
-The repository contains skills for structured logging in Java APIs and Docker best practices across application stacks. They provide evidence-based guidance while preserving application and deployment contracts.
+The repository contains skills for structured logging in Java APIs, Docker across application stacks, and Python development. They provide evidence-based guidance while preserving application and deployment contracts.
 
 ## Features
 
@@ -68,6 +68,10 @@ bash docker-best-practices/scripts/validate.sh --project-dir /path/to/project
 The helper uses Bash 3.2+ and standard macOS/Linux utilities. It detects Hadolint, Trivy, Docker Scout, Buildx, Compose, Dive, and Syft; it automates Hadolint linting, Compose structural validation, and Trivy Dockerfile misconfiguration analysis when available and compatible. Scout, Dive, and Syft are documented complementary tools. Nothing is installed automatically.
 
 The default is local: no variable interpolation, environment-file resolution, or BuildKit invocation. Compose `include`, `extends`, or YAML outside the safe subset is reported as unverified. `--allow-network` permits reference resolution and check updates; Buildx also requires `--build-check` and an existing running local builder. The script never starts applications, publishes images, or deletes resources. Exit `0` may indicate partial coverage; `1` means failure, `2` invalid input, and `3` no checks executed. See [security and validation](docker-best-practices/references/security-standards.md) for details, secret-management limitations, exit codes, and permissions.
+
+### Python
+
+[Python Best Practices](python-best-practices/SKILL.md) guides creation, maintenance, review, and refactoring of Python projects within their supported interpreter versions. Load the references relevant to the task. The checkout installer discovers the skill now. Catalog registration for `0.1.0` is pending the content merge into `main` and a separate registry PR pinning that commit.
 
 ## Compatibility
 
@@ -153,6 +157,10 @@ hazforge-skills/
 │   ├── references/
 │   └── scripts/
 │       └── validate_logging.py
+├── python-best-practices/
+│   ├── SKILL.md
+│   ├── agents/
+│   └── references/
 └── docker-best-practices/
     ├── SKILL.md
     ├── agents/
