@@ -22,6 +22,17 @@
           "path": "docker-best-practices"
         }
       }
+    },
+    {
+      "id": "python-best-practices",
+      "path": "python-best-practices",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": {
+          "commit": "f6915a7bc1b45bf5a5c11659d2c4a59e3d7e1bd9",
+          "path": "python-best-practices"
+        }
+      }
     }
   ]
 }

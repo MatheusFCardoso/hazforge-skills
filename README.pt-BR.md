@@ -71,7 +71,7 @@ O padrão é local: não interpola variáveis, não resolve arquivos de ambiente
 
 ### Python
 
-[Python Best Practices](python-best-practices/SKILL.md) orienta a criação, manutenção, revisão e refatoração de projetos Python nas versões do interpretador que eles suportam. Consulte as referências relevantes para a tarefa. O instalador já reconhece a skill neste checkout. O registro da versão `0.1.0` no catálogo aguarda a integração do conteúdo na `main` e um PR separado que fixe o SHA desse commit.
+[Python Best Practices](python-best-practices/SKILL.md) orienta a criação, manutenção, revisão e refatoração de projetos Python nas versões do interpretador que eles suportam. Consulte as referências relevantes para a tarefa. O instalador reconhece a skill no checkout local. O [catálogo](registry.json) fixa a versão `0.1.0` no commit que contém a skill.
 
 ## Compatibilidade
 
