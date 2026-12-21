@@ -71,7 +71,7 @@ The default is local: no variable interpolation, environment-file resolution, or
 
 ### Python
 
-[Python Best Practices](python-best-practices/SKILL.md) guides creation, maintenance, review, and refactoring of Python projects within their supported interpreter versions. Load the references relevant to the task. The checkout installer discovers the skill now. Catalog registration for `0.1.0` is pending the content merge into `main` and a separate registry PR pinning that commit.
+[Python Best Practices](python-best-practices/SKILL.md) guides creation, maintenance, review, and refactoring of Python projects within their supported interpreter versions. Load the references relevant to the task. The checkout installer discovers the skill locally. The [registry](registry.json) pins version `0.1.0` to its content commit.
 
 ## Compatibility
 
