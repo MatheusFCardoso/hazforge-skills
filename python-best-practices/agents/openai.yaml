@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Best Practices"
+  short_description: "Create, review, and refactor Python projects"
+  default_prompt: "Use $python-best-practices to review this Python change against the project's supported versions and existing conventions."
