@@ -10,7 +10,7 @@ Agent Skills reutilizáveis mantidas sob a marca HazForge.
 
 `hazforge-skills` é uma coleção de instruções, referências, recursos e ferramentas locais focadas em ajudar agentes de IA a executar tarefas de engenharia com consistência. Cada skill fica em seu próprio diretório e segue a [especificação Agent Skills](https://agentskills.io/specification).
 
-O repositório contém skills para logging estruturado em APIs Java, Docker em diferentes stacks e desenvolvimento em Python. Elas oferecem orientação baseada em evidências, preservando os contratos da aplicação e do ambiente de implantação.
+O repositório contém skills para logging estruturado em APIs Java, Docker em diferentes stacks, desenvolvimento em Python e modelagem de dados. Elas oferecem orientação baseada em evidências, preservando os contratos da aplicação e do ambiente de implantação.
 
 ## Recursos
 
@@ -72,6 +72,14 @@ O padrão é local: não interpola variáveis, não resolve arquivos de ambiente
 ### Python
 
 [Python Best Practices](python-best-practices/SKILL.md) orienta a criação, manutenção, revisão e refatoração de projetos Python nas versões do interpretador que eles suportam. Consulte as referências relevantes para a tarefa. O instalador reconhece a skill no checkout local. O [catálogo](registry.json) fixa a versão `0.1.0` no commit que contém a skill.
+
+### Arquitetura de dados
+
+[Database Design](database-design/SKILL.md) planeja a camada de dados de um projeto: levanta requisitos, compara tecnologias de armazenamento, modela os dados e documenta as decisões como proposta para sua validação. Não executa SQL, não cria migrations nem escreve código de persistência. A versão ainda não está registrada no [catálogo](registry.json).
+
+```text
+Use database-design to propose a data architecture for this project, stating assumptions and open questions.
+```
 
 ## Compatibilidade
 
@@ -157,6 +165,11 @@ hazforge-skills/
 │   ├── references/
 │   └── scripts/
 │       └── validate_logging.py
+├── database-design/
+│   ├── SKILL.md
+│   ├── agents/
+│   ├── assets/templates/
+│   └── references/
 ├── python-best-practices/
 │   ├── SKILL.md
 │   ├── agents/
