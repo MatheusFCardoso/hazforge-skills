@@ -1,0 +1,4 @@
+interface:
+  display_name: "Database Design"
+  short_description: "Choose a database and model a project's data"
+  default_prompt: "Use $database-design to propose a data architecture for this project, stating assumptions and open questions."

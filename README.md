@@ -10,7 +10,7 @@ Reusable Agent Skills maintained under the HazForge brand.
 
 `hazforge-skills` is a collection of focused instructions, references, assets, and local tools that help AI agents perform engineering tasks consistently. Each skill is stored in its own directory and follows the [Agent Skills specification](https://agentskills.io/specification).
 
-The repository contains skills for structured logging in Java APIs, Docker across application stacks, and Python development. They provide evidence-based guidance while preserving application and deployment contracts.
+The repository contains skills for structured logging in Java APIs, Docker across application stacks, Python development, and database design. They provide evidence-based guidance while preserving application and deployment contracts.
 
 ## Features
 
@@ -72,6 +72,14 @@ The default is local: no variable interpolation, environment-file resolution, or
 ### Python
 
 [Python Best Practices](python-best-practices/SKILL.md) guides creation, maintenance, review, and refactoring of Python projects within their supported interpreter versions. Load the references relevant to the task. The checkout installer discovers the skill locally. The [registry](registry.json) pins version `0.1.0` to its content commit.
+
+### Data architecture
+
+[Database Design](database-design/SKILL.md) plans a project's data layer: it gathers requirements, compares storage technologies, models the data, and documents decisions as a proposal for you to validate. It does not run SQL, create migrations, or write persistence code. Version not yet registered in the [registry](registry.json).
+
+```text
+Use database-design to propose a data architecture for this project, stating assumptions and open questions.
+```
 
 ## Compatibility
 
@@ -157,6 +165,11 @@ hazforge-skills/
 │   ├── references/
 │   └── scripts/
 │       └── validate_logging.py
+├── database-design/
+│   ├── SKILL.md
+│   ├── agents/
+│   ├── assets/templates/
+│   └── references/
 ├── python-best-practices/
 │   ├── SKILL.md
 │   ├── agents/
