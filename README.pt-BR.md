@@ -75,7 +75,7 @@ O padrão é local: não interpola variáveis, não resolve arquivos de ambiente
 
 ### Arquitetura de dados
 
-[Database Design](database-design/SKILL.md) planeja a camada de dados de um projeto: levanta requisitos, compara tecnologias de armazenamento, modela os dados e documenta as decisões como proposta para sua validação. Não executa SQL, não cria migrations nem escreve código de persistência. A versão ainda não está registrada no [catálogo](registry.json).
+[Database Design](database-design/SKILL.md) planeja a camada de dados de um projeto: levanta requisitos, compara tecnologias de armazenamento, modela os dados e documenta as decisões como proposta para sua validação. Não executa SQL, não cria migrations nem escreve código de persistência. O [catálogo](registry.json) fixa a versão `0.1.0` no commit de conteúdo.
 
 ```text
 Use database-design to propose a data architecture for this project, stating assumptions and open questions.
