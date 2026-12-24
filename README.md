@@ -75,7 +75,7 @@ The default is local: no variable interpolation, environment-file resolution, or
 
 ### Data architecture
 
-[Database Design](database-design/SKILL.md) plans a project's data layer: it gathers requirements, compares storage technologies, models the data, and documents decisions as a proposal for you to validate. It does not run SQL, create migrations, or write persistence code. Version not yet registered in the [registry](registry.json).
+[Database Design](database-design/SKILL.md) plans a project's data layer: it gathers requirements, compares storage technologies, models the data, and documents decisions as a proposal for you to validate. It does not run SQL, create migrations, or write persistence code. The [registry](registry.json) pins version `0.1.0` to its content commit.
 
 ```text
 Use database-design to propose a data architecture for this project, stating assumptions and open questions.
