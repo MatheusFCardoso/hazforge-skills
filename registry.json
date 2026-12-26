@@ -44,6 +44,17 @@
           "path": "database-design"
         }
       }
+    },
+    {
+      "id": "python-mcp-best-practices",
+      "path": "python-mcp-best-practices",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": {
+          "commit": "52526c9248320d5a587945ae03e9859190ca9866",
+          "path": "python-mcp-best-practices"
+        }
+      }
     }
   ]
 }

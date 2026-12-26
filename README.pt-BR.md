@@ -75,7 +75,7 @@ O padrão é local: não interpola variáveis, não resolve arquivos de ambiente
 
 ### Model Context Protocol
 
-[Python MCP Best Practices](python-mcp-best-practices/SKILL.md) orienta MCP Servers em Python construídos com o SDK oficial ou FastMCP, do projeto à implantação, em cinco modos: `CREATE`, `EXTEND`, `REFACTOR`, `AUDIT` e `OPTIMIZE`. A skill identifica as versões do projeto antes de propor código, e pedidos ambíguos usam `AUDIT` sem editar arquivos.
+[Python MCP Best Practices](python-mcp-best-practices/SKILL.md) orienta MCP Servers em Python construídos com o SDK oficial ou FastMCP, do projeto à implantação, em cinco modos: `CREATE`, `EXTEND`, `REFACTOR`, `AUDIT` e `OPTIMIZE`. A skill identifica as versões do projeto antes de propor código, e pedidos ambíguos usam `AUDIT` sem editar arquivos. O [catálogo](registry.json) fixa a versão `0.1.0` no commit que contém a skill.
 
 ```text
 Use python-mcp-best-practices in AUDIT mode to review this MCP server and report findings by severity without changing files.
