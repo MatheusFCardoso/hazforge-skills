@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python MCP Best Practices"
+  short_description: "Build, audit, and optimize Python MCP servers"
+  default_prompt: "Use $python-mcp-best-practices to audit this MCP server and report findings by severity without changing files."

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: creates-ticket-server
+expected_outcome: |
+  A small server on a current, pinned SDK with well-designed tools, protocol-level tests that pass, and run instructions.

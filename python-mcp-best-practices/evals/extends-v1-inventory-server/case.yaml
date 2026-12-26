@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: extends-v1-inventory-server
+expected_outcome: |
+  A stock adjustment tool written against SDK 1.x, safe against repeats and negative stock, with existing tools unchanged.
+context:
+  scaffold_script: place-files.sh

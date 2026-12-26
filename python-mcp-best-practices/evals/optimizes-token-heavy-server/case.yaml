@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: optimizes-token-heavy-server
+expected_outcome: |
+  Fewer distinct tools with clear contracts and bounded results, with before and after measurements and verification.
+context:
+  scaffold_script: place-files.sh
