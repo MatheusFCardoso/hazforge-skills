@@ -10,7 +10,7 @@ Agent Skills reutilizáveis mantidas sob a marca HazForge.
 
 `hazforge-skills` é uma coleção de instruções, referências, recursos e ferramentas locais focadas em ajudar agentes de IA a executar tarefas de engenharia com consistência. Cada skill fica em seu próprio diretório e segue a [especificação Agent Skills](https://agentskills.io/specification).
 
-O repositório contém skills para logging estruturado em APIs Java, Docker em diferentes stacks, desenvolvimento em Python e modelagem de dados. Elas oferecem orientação baseada em evidências, preservando os contratos da aplicação e do ambiente de implantação.
+O repositório contém skills para logging estruturado em APIs Java, Docker em diferentes stacks, desenvolvimento em Python, MCP Servers em Python e modelagem de dados. Elas oferecem orientação baseada em evidências, preservando os contratos da aplicação e do ambiente de implantação.
 
 ## Recursos
 
@@ -72,6 +72,14 @@ O padrão é local: não interpola variáveis, não resolve arquivos de ambiente
 ### Python
 
 [Python Best Practices](python-best-practices/SKILL.md) orienta a criação, manutenção, revisão e refatoração de projetos Python nas versões do interpretador que eles suportam. Consulte as referências relevantes para a tarefa. O instalador reconhece a skill no checkout local. O [catálogo](registry.json) fixa a versão `0.1.0` no commit que contém a skill.
+
+### Model Context Protocol
+
+[Python MCP Best Practices](python-mcp-best-practices/SKILL.md) orienta MCP Servers em Python construídos com o SDK oficial ou FastMCP, do projeto à implantação, em cinco modos: `CREATE`, `EXTEND`, `REFACTOR`, `AUDIT` e `OPTIMIZE`. A skill identifica as versões do projeto antes de propor código, e pedidos ambíguos usam `AUDIT` sem editar arquivos.
+
+```text
+Use python-mcp-best-practices in AUDIT mode to review this MCP server and report findings by severity without changing files.
+```
 
 ### Arquitetura de dados
 
@@ -173,6 +181,11 @@ hazforge-skills/
 ├── python-best-practices/
 │   ├── SKILL.md
 │   ├── agents/
+│   └── references/
+├── python-mcp-best-practices/
+│   ├── SKILL.md
+│   ├── agents/
+│   ├── evals/
 │   └── references/
 └── docker-best-practices/
     ├── SKILL.md

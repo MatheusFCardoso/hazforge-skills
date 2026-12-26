@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audits-exposed-docs-server
+expected_outcome: |
+  A read-only audit that finds the serious defects, ranks them by severity with evidence and fixes, and states what was not verified.
+context:
+  scaffold_script: place-files.sh
